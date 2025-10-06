@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pembayaran SPP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            max-width: 450px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .confirmation {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            color: #155724;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Pembayaran SPP</h2>
+        <form id="sppForm">
+            <label for="nama">Nama Siswa:</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama siswa" required>
+
+            <label for="kelas">Kelas:</label>
+            <input type="text" id="kelas" name="kelas" placeholder="Masukkan kelas" required>
+
+            <label for="bulan">Bulan SPP:</label>
+            <select id="bulan" name="bulan" required>
+                <option value="">Pilih Bulan</option>
+                <option value="Januari">Januari</option>
+                <option value="Februari">Februari</option>
+                <option value="Maret">Maret</option>
+                <option value="April">April</option>
+                <option value="Mei">Mei</option>
+                <option value="Juni">Juni</option>
+                <option value="Juli">Juli</option>
+                <option value="Agustus">Agustus</option>
+                <option value="September">September</option>
+                <option value="Oktober">Oktober</option>
+                <option value="November">November</option>
+                <option value="Desember">Desember</option>
+            </select>
+
+            <label for="jumlah">Jumlah Bayar (Rp):</label>
+            <input type="number" id="jumlah" name="jumlah" placeholder="Masukkan jumlah pembayaran" required>
+
+            <label for="metode">Metode Pembayaran:</label>
+            <select id="metode" name="metode" required>
+                <option value="">Pilih Metode</option>
+                <option value="Cash">Cash</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="E-Wallet">E-Wallet</option>
+            </select>
+
+            <button type="submit">Bayar</button>
+        </form>
+        <div class="confirmation" id="confirmation"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('sppForm');
+        const confirmation = document.getElementById('confirmation');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // mencegah reload halaman
+
+            const nama = document.getElementById('nama').value;
+            const kelas = document.getElementById('kelas').value;
+            const bulan = document.getElementById('bulan').value;
+            const jumlah = document.getElementById('jumlah').value;
+            const metode = document.getElementById('metode').value;
+
+            confirmation.style.display = 'block';
+            confirmation.innerHTML = `
+                <h3>Pembayaran Berhasil!</h3>
+                <p><strong>Nama Siswa:</strong> ${nama}</p>
+                <p><strong>Kelas:</strong> ${kelas}</p>
+                <p><strong>Bulan SPP:</strong> ${bulan}</p>
+                <p><strong>Jumlah:</strong> Rp ${jumlah}</p>
+                <p><strong>Metode Pembayaran:</strong> ${metode}</p>
+            `;
+
+            form.reset(); // membersihkan form
+        });
+    </script>
+</body>
+</html>
